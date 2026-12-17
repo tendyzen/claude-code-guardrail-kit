@@ -1,0 +1,38 @@
+# CLAUDE.md - {{PROJECT_NAME}}
+
+Rules for Claude Code in this repo. Fill each {{...}} line, delete what does not fit, keep the file short.
+
+## Read first
+
+1. {{path to the file that says what this project is for and how it is built}}
+2. The task you were given. If there is no task, say so in your report and stop. Do not invent work.
+
+## Commands
+
+- Test: `{{test command}}`
+- Lint: `{{lint command}}`
+- Typecheck: `{{typecheck command}}`
+- Run: `{{run command}}`
+
+## How to work
+
+- **Tests are the source of truth.** Never delete, skip or weaken a test to get green. If a test is wrong, say so in your report and say why.
+- **Make surgical changes.** Every changed line traces to the task. Do not refactor nearby code. If you see dead code or a bug outside the task, name it in your report and leave it.
+- **Write the simplest code that does the task.** No extra options, no code for cases that cannot happen.
+- **Deliver the whole task.** No stubs and no TODOs for a part the task names. If one part is blocked, finish the others and say what is blocked.
+- **Decide small things yourself.** If a choice touches no data, money or security, pick one, write the choice and the reason in your report, and go on.
+- **Stop first** for anything that touches data, money, security or a public release. Do not do that item. Write the question and the answer you recommend in your report, and carry on with the rest of the task.
+
+## Safety
+
+- No secrets in code, commits, logs or reports. Never read or print `.env` files, keys or credentials.
+- No new dependency without a recorded reason and approval.
+- Do not push, publish, deploy or send anything outside this machine unless you were told to.
+- Never force-push.
+- `rm` with a shell variable in the path: write it `"${VAR:?}"`, for example `rm -rf "${BUILD_DIR:?}/cache"`. The unguarded form raises a prompt that an unattended run cannot answer, and `.claude/hooks/rm-guard.sh` refuses it before it does.
+- `AskUserQuestion` is denied in this repo, so you cannot ask. When you would ask, write the question in your report instead. A small choice: decide, write the choice and the reason in your report, and continue. A stop-first item: skip it and say so.
+
+## Project rules
+
+- {{rule 1: something that must always be true in this project}}
+- {{rule 2}}
